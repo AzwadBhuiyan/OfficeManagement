@@ -16,7 +16,7 @@ It starts with seven made-up employees. Nothing is saved when you close it.
 
 ## Fixed in December 2026
 
-I ran the old version with the compiler's memory checker (`g++ -fsanitize=address,undefined`) and found that a linked list is easy to get almost right:
+The compiler's memory checker (`g++ -fsanitize=address,undefined`) showed that a linked list is easy to get almost right:
 
 | Problem | What happened |
 |---|---|
