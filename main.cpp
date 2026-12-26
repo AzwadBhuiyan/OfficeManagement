@@ -24,7 +24,7 @@ string e_name, e_designation;
 int e_age, e_id;
 char e_gender;
 float e_salary;
-cout << "Enter full name: "; getline(cin, e_name);
+cout << "Enter full name: "; getline(cin >> ws, e_name);
 cout << "Enter ID Number: "; cin >> e_id;
 cout << "Enter age: "; cin >> e_age;
 cout << "Enter gender: "; cin >> e_gender;
@@ -52,6 +52,7 @@ else{
         current_node = current_node -> next;
     current_node -> next = new_employee;
     new_employee -> prev = current_node;
+    new_employee -> next = NULL;
     cout << "\nSuccessfully created new employee!" << endl << endl;
 }
 
@@ -252,16 +253,12 @@ void delete_employee(){
             if (e_id == current_node -> id){
                 isFound = true;
                 view_current_employee_info(current_node);
-                if(current_node -> next == NULL){
-                    current_node -> prev -> next = NULL;
-                }
-                else if(current_node == head){
-                    current_node -> next -> prev = NULL;
-                }
-                else{
-                temp_node -> prev -> next = temp_node -> next;
-                temp_node -> next -> prev  = temp_node -> prev;
-                }
+                if (temp_node == head)
+                    head = temp_node -> next;
+                if (temp_node -> prev != NULL)
+                    temp_node -> prev -> next = temp_node -> next;
+                if (temp_node -> next != NULL)
+                    temp_node -> next -> prev = temp_node -> prev;
                 delete temp_node;
                 break;
             }
@@ -269,7 +266,8 @@ void delete_employee(){
         }
         if (!isFound)
             cout << "Sorry, there is no employee with id " << e_id << "." << endl << endl;
-        cout << "The following employee account has been deleted successfully."<< endl << endl;
+        else
+            cout << "The employee account above has been deleted successfully."<< endl << endl;
     }
 }
 //this function will take new input for designation of an employee
@@ -296,7 +294,10 @@ void promote_employee(){
                 current_node -> designation = "Manager";}
                 else if (current_node -> designation == "Manager"){
                 current_node -> designation = "Director";}
-                else {cout<<" Employee can not be promoted"<<endl;}
+                else {
+                    cout << "This employee can not be promoted." << endl << endl;
+                    break;
+                }
 
 cout << "\nNew designation has been replaced successfully." << endl << endl;
 
@@ -318,7 +319,7 @@ cout << "\nNew designation has been replaced successfully." << endl << endl;
 
 //this function allows to change the status of an employ from unsuspended to suspended
 void suspend_employee(){
-    cout << "\nEnter Employee ID that you want to promote: ";
+    cout << "\nEnter Employee ID that you want to suspend: ";
     int e_id;
     string promotion;
     bool isFound = false;
@@ -336,8 +337,10 @@ void suspend_employee(){
         }
         if (!isFound)
             cout << "Sorry, there is no employee with this id " << e_id << endl << endl;
-        cout << current_node-> name << " has been successfully suspened." << endl << endl;
-        view_current_employee_info(current_node);
+        else {
+            cout << current_node-> name << " has been successfully suspended." << endl << endl;
+            view_current_employee_info(current_node);
+        }
     }
 }
 //this function is made for having some preloaded data in the program
@@ -391,7 +394,7 @@ void loadDummyData(){
     new_employee6 -> id = 66201;
     new_employee6 -> name = "Sinthiya Prome";
     new_employee6 -> age = 22;
-    new_employee6 -> gender = 'f';
+    new_employee6 -> gender = 'F';
     new_employee6 -> salary= 10000;
     new_employee6 -> is_suspend = false;
     new_employee6 -> designation = "Salesman";
@@ -435,7 +438,7 @@ while(option != 0){
     cout << "1. Log in as manager\n2. Log in as guest\n0. Exit" << endl;
     cin >> option;
     if (option == 1){
-        pin = NULL;
+        pin = 0;
         cout << "Enter manager account pin no." << endl;
         cin >> pin;
         if (pin == 1234){
